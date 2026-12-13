@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajuri · ajuda para dar conta de tudo</title>
+<meta name="description" content="Ajuri é um app Android de finanças e vida pessoal. Saiba quanto pode gastar até o salário, lance um gasto em um toque e nunca esqueça uma conta. Nada sai do seu celular.">
+<meta property="og:title" content="Ajuri · ajuda para dar conta de tudo">
+<meta property="og:description" content="Seu dinheiro, suas contas e seus planos num só lugar. Nada sai do seu celular. Procuramos 20 Fundadores para o teste antes do lançamento.">
+<meta property="og:image" content="img/icone.png">
+<link rel="icon" href="img/icone.png">
+<style>
+:root{--ind:#3D3FD8;--ind2:#5B4CE0;--teal:#1F8A8A;--menta:#8DEAD8;--tx:#141832;--mu:#5A6078;--bg:#F6F7FC;--card:#fff;--bd:#E4E7F3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:var(--ind)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.topo{position:sticky;top:0;z-index:5;background:rgba(246,247,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--tx);text-decoration:none;letter-spacing:-.3px}
+.marca img{width:34px;height:34px;border-radius:9px}
+.btn{display:inline-block;background:var(--ind);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:14px;box-shadow:0 10px 24px -12px rgba(61,63,216,.7);border:0;font-size:16px}
+.btn.claro{background:#fff;color:var(--ind);box-shadow:none;border:1px solid var(--bd)}
+.btn.pq{padding:9px 16px;font-size:15px}
+.heroi{background:radial-gradient(circle at 15% 10%,#DCDDFE 0,transparent 45%),radial-gradient(circle at 90% 40%,#CFF4EC 0,transparent 40%);padding:64px 0 40px}
+.heroi .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 18px;letter-spacing:-1.2px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ind),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;color:var(--mu);margin:0 0 26px;max-width:540px}
+.selo{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mu);margin-bottom:18px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.celular{justify-self:center;width:min(300px,80vw);border-radius:38px;padding:10px;background:#11142B;box-shadow:0 40px 80px -30px rgba(20,24,50,.55)}
+.celular img{width:100%;display:block;border-radius:30px}
+section{padding:64px 0}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.15;margin:0 0 14px;letter-spacing:-.6px}
+.lead{color:var(--mu);font-size:18px;max-width:680px;margin:0 0 34px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:24px;box-shadow:0 14px 30px -24px rgba(20,24,50,.35)}
+.card .ic{font-size:30px;margin-bottom:6px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--mu);font-size:16px}
+.telas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.telas figure{margin:0}
+.telas img{width:100%;border-radius:24px;border:1px solid var(--bd);box-shadow:0 20px 40px -28px rgba(20,24,50,.5)}
+.telas figcaption{text-align:center;color:var(--mu);font-size:15px;margin-top:10px}
+.nota{font-size:14px;color:var(--mu)}
+.escuro{background:linear-gradient(135deg,#2A2DB8,#1F6F86);color:#fff}
+.escuro h2,.escuro h3{color:#fff}.escuro .lead,.escuro p,.escuro li{color:#E6E8FF}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.lista{list-style:none;padding:0;margin:0}
+.lista li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid rgba(255,255,255,.15)}
+.lista li::before{content:"✓";position:absolute;left:4px;top:9px;color:var(--menta);font-weight:800}
+.passos{counter-reset:p;list-style:none;padding:0;margin:0 0 22px}
+.passos li{counter-increment:p;position:relative;padding:12px 0 12px 50px}
+.passos li::before{content:counter(p);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#2A2DB8;font-weight:800;display:flex;align-items:center;justify-content:center}
+.caixa{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:26px}
+.aviso{background:#fff;color:var(--tx);border-radius:14px;padding:14px 16px;font-size:15px}
+.nome{text-align:center;max-width:720px;margin:0 auto}
+.nome p{color:var(--mu);font-size:18px}
+footer{border-top:1px solid var(--bd);padding:30px 0 40px;color:var(--mu);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:820px){.heroi .wrap,.duas{grid-template-columns:1fr}.grade,.telas{grid-template-columns:1fr}.heroi{padding-top:36px}.telas{max-width:340px;margin:10px auto 0}}
+</style>
+</head>
+<body>
+
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#"><img src="img/icone.png" alt="">Ajuri</a>
+  <a class="btn pq" href="#fundadores">Quero ser Fundador</a>
+</div></header>
+
+<div class="heroi"><div class="wrap">
+  <div>
+    <span class="selo">🔒 Nada sai do seu celular</span>
+    <h1>Saiba quanto você <em>pode gastar hoje</em>, sem planilha.</h1>
+    <p class="sub">O Ajuri junta o seu dinheiro, as suas contas e os seus planos num só lugar. Ele já desconta o que falta pagar até o salário e mostra o que sobra de verdade.</p>
+    <div class="acoes">
+      <a class="btn" href="#fundadores">Quero ser Fundador</a>
+      <a class="btn claro" href="#como">Como funciona</a>
+    </div>
+  </div>
+  <div class="celular"><img src="img/tela-hoje.png" alt="Tela inicial do Ajuri com o valor disponível até o salário (dados fictícios)"></div>
+</div></div>
+
+<section id="como"><div class="wrap">
+  <h2>Feito para quem tem mais o que fazer</h2>
+  <p class="lead">Cada parte do app aparece quando faz sentido para você. No primeiro dia, só o essencial.</p>
+  <div class="grade">
+    <div class="card"><div class="ic">💰</div><h3>O que sobra de verdade</h3><p>O saldo do banco engana. O Ajuri tira as contas que ainda vão vencer e mostra quanto você pode gastar até o próximo salário.</p></div>
+    <div class="card"><div class="ic">⚡</div><h3>Um toque para lançar</h3><p>O café de todo dia, o almoço, o mercado. O que você gasta sempre igual vira um botão. Lançou errado? Desfaz na hora.</p></div>
+    <div class="card"><div class="ic">🔔</div><h3>Nenhuma conta esquecida</h3><p>Fixas, parceladas e cartões, com aviso na véspera e no dia. Você vê os próximos 7 dias de uma olhada.</p></div>
+    <div class="card"><div class="ic">🎫</div><h3>Vales no lugar certo</h3><p>Vale-refeição e vale-alimentação ficam fora da conta do salário, do jeito que o dinheiro funciona na vida real.</p></div>
+    <div class="card"><div class="ic">🎯</div><h3>Metas e reserva</h3><p>Viagem, curso, celular novo. O app diz quanto guardar por salário para chegar lá na data que você escolheu.</p></div>
+    <div class="card"><div class="ic">🛡️</div><h3>Seu, de verdade</h3><p>Sem conta para criar, sem servidor, sem venda de dados. Tudo fica no aparelho, protegido pela sua senha ou digital.</p></div>
+  </div>
+  <div class="telas">
+    <figure><img src="img/tela-hoje.png" alt="Tela Hoje"><figcaption>Hoje: o disponível até o salário</figcaption></figure>
+    <figure><img src="img/tela-contas.png" alt="Tela Contas"><figcaption>Contas: o que vence nos próximos dias</figcaption></figure>
+    <figure><img src="img/tela-metas.png" alt="Tela Metas"><figcaption>Metas: quanto guardar por salário</figcaption></figure>
+  </div>
+  <p class="nota" style="text-align:center;margin-top:14px">Telas da versão de demonstração, com dados de uma pessoa inventada.</p>
+</div></section>
+
+<section class="escuro" id="fundadores"><div class="wrap duas">
+  <div>
+    <h2>Procuramos 20 Fundadores</h2>
+    <p class="lead">Antes de chegar à Play Store para todo mundo, o Ajuri passa por um teste fechado de 14 dias. Quem participa ajuda a deixar o app pronto e entra para a história dele.</p>
+    <h3>O que pedimos</h3>
+    <ul class="lista">
+      <li>Um celular Android e uma conta Google (Gmail).</li>
+      <li>Usar o app de verdade por 14 dias seguidos: uns 2 minutos por dia.</li>
+      <li>Contar o que achou: o que ajudou, o que confundiu.</li>
+    </ul>
+    <h3 style="margin-top:26px">O que você ganha</h3>
+    <ul class="lista">
+      <li><b>Ajuri Plus grátis</b> enquanto você continuar usando.</li>
+      <li>Seu nome na página de Fundadores, se você quiser.</li>
+      <li>Acesso antecipado a cada novidade.</li>
+    </ul>
+  </div>
+  <div class="caixa">
+    <h3 style="margin-top:0">Como entrar</h3>
+    <ol class="passos">
+      <li>Entre no grupo de testadores do Ajuri com a sua conta Google.</li>
+      <li>Aceite o convite de teste na Play Store.</li>
+      <li>Instale o Ajuri pela própria loja e use por 14 dias.</li>
+    </ol>
+    <div id="inscricao"></div>
+    <p class="nota" style="margin-top:14px">O Ajuri não guarda o seu e-mail. A lista de testadores fica no próprio Google, que exige um teste fechado antes de liberar apps novos na loja.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap nome">
+  <h2>Por que “Ajuri”?</h2>
+  <p>Ajuri é uma palavra de origem indígena para o mutirão: quando todos se juntam para ajudar a dar conta do trabalho. É o que o app quer ser no seu dia a dia, uma ajuda para dar conta de tudo.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Ajuri · app Android de finanças e vida pessoal</span>
+  <span><a href="privacidade.html">Política de privacidade</a></span>
+</div></footer>
+
+<script>
+/* Links do teste fechado: preencher quando o grupo e o teste existirem (ver LEIA-ME). Vazio = "inscrições abrem em breve". */
+const GRUPO = "";   // https://groups.google.com/g/...
+const TESTE = "";   // https://play.google.com/apps/testing/br.com.ajuriapp
+const alvo = document.getElementById("inscricao");
+if (GRUPO && TESTE) {
+  alvo.innerHTML = '<a class="btn" style="background:#fff;color:#2A2DB8;display:block;text-align:center;margin-bottom:10px" href="' + GRUPO + '" target="_blank" rel="noopener">1 · Entrar no grupo de testadores</a>' +
+                   '<a class="btn" style="background:#8DEAD8;color:#10233A;display:block;text-align:center" href="' + TESTE + '" target="_blank" rel="noopener">2 · Aceitar o convite na Play Store</a>';
+} else {
+  alvo.innerHTML = '<div class="aviso"><b>As inscrições abrem nos próximos dias.</b> Volte a esta página em breve: os botões para entrar aparecem aqui.</div>';
+}
+</script>
+</body>
+</html>
